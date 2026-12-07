@@ -1,10 +1,7 @@
 # Bootstrap: unpack barber-kit.zip (uploaded via the GitHub web UI) into the
-# repo root and commit everything, so the render workflow inside the zip
-# becomes available. Run once via Actions > "Unpack upload".
-# (Deletes itself from the zip afterwards? No — it stays as a harmless file;
-# the zip itself is removed after unpacking.)
-# NOTE: GitHub Actions cannot push workflow files, so the render workflow
-# is deliberately left out of the commit below and must be added via the web UI.
+# repo root and commit everything EXCEPT workflow files (GitHub refuses
+# Actions pushes that create/update workflow files — those are added by hand
+# via the web UI). Run once via Actions > "Unpack upload".
 name: Unpack upload
 
 on:
@@ -26,16 +23,15 @@ jobs:
           rm barber-kit.zip
           echo "--- repo root after unpack ---"
           ls -la
-          echo "--- workflow present? ---"
-          ls -la .github/workflows/
-          test -f .github/workflows/render-barber-kit.yml && echo "render workflow OK" || (echo "render workflow MISSING"; exit 1)
-          test -f src/videos/02_barber/timeline.ts && echo "02_barber OK" || (echo "02_barber MISSING"; exit 1)
-      - name: Commit the unpacked tree
+          echo "--- 03_barber present? ---"
+          test -f src/videos/03_barber/timeline.ts && echo "03_barber OK" || (echo "03_barber MISSING"; exit 1)
+          test -f public/barber/vo_track.mp3 && echo "vo_track OK" || (echo "vo_track MISSING"; exit 1)
+      - name: Commit the unpacked tree (never workflow files)
         run: |
           git config user.name "barber-kit-upload"
           git config user.email "upload@local"
+          git reset -q .github/workflows/render-barber-kit.yml 2>/dev/null || true
           git add -A
-          git reset -q .github/workflows/render-barber-kit.yml || true
           git status --short | head -100
-          git commit -m "Barber KIT v1" || echo "nothing to commit"
+          git commit -m "Barber KIT v4 (03_barber)" || echo "nothing to commit"
           git push
