@@ -1,4 +1,4 @@
-# Render Barber-KIT ("Tiang barber", kit version, 60.04 s, 1801 frames,
+# Render Barber-KIT ("Tiang barber v4", kit version, 60.04 s, 1801 frames, 35 shots,
 # 1080x1920 @30fps) di GitHub Actions — GRATIS.
 #
 # Adaptasi dari pola render-bertani-kit.yml yang TERBUKTI (repo
@@ -6,8 +6,8 @@
 # 13/13 job; repo dinar765y-sketch/bertani-kit, kit v2 full 13/13 job,
 # 18m 40s): repo PUBLIK dapat standard runner (4 vCPU / 16 GB)
 # GRATIS dan TANPA BATAS menit. Bedanya dari pola Bertani:
-#   - Komposisi "Video" dari Animated Shorts Kit, story 02_barber
-#     (VIDEO=02_barber — alias @story di remotion.config.ts).
+#   - Komposisi "Video" dari Animated Shorts Kit, story 03_barber
+#     (VIDEO=03_barber — alias @story di remotion.config.ts).
 #   - Script scripts/render-frames-kit.mjs (swangle + disable-dev-shm-usage,
 #     concurrency 2; tanpa inputProps DPR — kit tidak memakai DPR prop).
 #   - Test = 10 frame 25-34 (shot hook: barber + pelanggan di kursi).
@@ -16,7 +16,7 @@
 #     dilakukan lokal dengan barber_audio/vo_track.mp3 (60,04 dtk).
 #
 # Cara pakai:
-#   1. Push repo ini (termasuk src/videos/02_barber/ + workflow ini) ke main.
+#   1. Push repo ini (termasuk src/videos/03_barber/ + workflow ini) ke main.
 #   2. Tab Actions > "Render Barber KIT chunks" > Run workflow >
 #      mode: test — dulu (10 frame, validasi pipeline).
 #      LIHAT frame 30 di artifact: harus barber + pelanggan di kursi
@@ -99,7 +99,7 @@ jobs:
           test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
       - name: Render frames 25-34
         env:
-          VIDEO: 02_barber
+          VIDEO: 03_barber
           REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
         run: |
           node scripts/render-frames-kit.mjs out/kit/frames-test "25-34" "${{ inputs.scale }}"
@@ -136,7 +136,7 @@ jobs:
           test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
       - name: Render frames ${{ inputs.frames }}
         env:
-          VIDEO: 02_barber
+          VIDEO: 03_barber
           REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
         run: |
           node scripts/render-frames-kit.mjs out/kit/frames-stills "${{ inputs.frames }}" "${{ inputs.scale }}"
@@ -195,7 +195,7 @@ jobs:
           test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
       - name: Render frames ${{ matrix.chunk }} (${{ matrix.range }})
         env:
-          VIDEO: 02_barber
+          VIDEO: 03_barber
           REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
         run: |
           node scripts/render-frames-kit.mjs out/kit/frames-${{ matrix.chunk }} "${{ matrix.range }}" "${{ inputs.scale }}"
