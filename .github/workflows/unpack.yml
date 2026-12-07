@@ -30,8 +30,9 @@ jobs:
         run: |
           git config user.name "barber-kit-upload"
           git config user.email "upload@local"
-          git reset -q .github/workflows/render-barber-kit.yml 2>/dev/null || true
           git add -A
+          git reset -q .github/workflows/render-barber-kit.yml .github/workflows/unpack.yml 2>/dev/null || true
+          git checkout -- .github/workflows/render-barber-kit.yml .github/workflows/unpack.yml 2>/dev/null || true
           git status --short | head -100
           git commit -m "Barber KIT v4 (03_barber)" || echo "nothing to commit"
           git push
