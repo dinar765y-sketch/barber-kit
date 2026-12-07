@@ -3,6 +3,8 @@
 # becomes available. Run once via Actions > "Unpack upload".
 # (Deletes itself from the zip afterwards? No — it stays as a harmless file;
 # the zip itself is removed after unpacking.)
+# NOTE: GitHub Actions cannot push workflow files, so the render workflow
+# is deliberately left out of the commit below and must be added via the web UI.
 name: Unpack upload
 
 on:
@@ -10,7 +12,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   unpack:
@@ -34,6 +35,7 @@ jobs:
           git config user.name "barber-kit-upload"
           git config user.email "upload@local"
           git add -A
+          git reset -q .github/workflows/render-barber-kit.yml || true
           git status --short | head -100
           git commit -m "Barber KIT v1" || echo "nothing to commit"
           git push
